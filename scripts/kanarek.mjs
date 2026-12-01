@@ -4,8 +4,8 @@
 // služby ?f=json) a výsledek pošle na příjem adminu (POST /api/prijem, druh „kanarek“). Rozhoduje admin: uloží
 // výsledky po hodinách a zdroj, který selže dvakrát po sobě, ohlásí do Sentry. Skript sám nic neukládá ani nehlásí.
 //
-// Běží v GitHub Actions veřejného repozitáře filiptomanec/nadhled-data (.github/workflows/kanarek.yml) jako kopie
-// tohoto souboru. Zdroj pravdy je tady: test scripts/kanarek.test.ts hlídá, že seznam pokrývá hostitele
+// Každou hodinu ho spouští Cloudflare Worker nadhled-kanarek (kanarek-worker/ ve veřejném repozitáři
+// filiptomanec/nadhled-data), ručně workflow .github/workflows/kanarek.yml tamtéž; obojí používá kopii tohoto souboru. Zdroj pravdy je tady: test scripts/kanarek.test.ts hlídá, že seznam pokrývá hostitele
 // z HOST_LIMIT v lib/server/upstream.ts. Po změně zkopíruj soubor i do nadhled-data.
 //
 //   node scripts/kanarek.mjs          bez ADMIN_PRIJEM_URL a PRIJEM_SECRET jen vypíše výsledky
@@ -43,7 +43,7 @@ export const PROBES = {
 export const NOT_PROBED = [];
 
 /**
- * HTTP 429 (příliš mnoho dotazů) = služba žije, jen omezuje sdílené adresy GitHub Actions; výpadek to není.
+ * HTTP 429 (příliš mnoho dotazů) = služba žije, jen omezuje sdílené adresy (Cloudflare, GitHub Actions); výpadek to není.
  * Web se ptá ze serverů Vercelu, kde toto omezení neplatí stejně.
  */
 const BUSY = 429;
