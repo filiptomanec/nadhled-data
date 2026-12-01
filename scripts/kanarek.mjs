@@ -42,9 +42,16 @@ export const PROBES = {
 /** Hostitelé z HOST_LIMIT, kterých se kanárek záměrně neptá (zatím žádní). */
 export const NOT_PROBED = [];
 
-/** Výsledek jednoho dotazu: ok a doba v ms (při vypršení času TIMEOUT_MS). */
+/**
+ * HTTP 429 (příliš mnoho dotazů) = služba žije, jen omezuje sdílené adresy GitHub Actions; výpadek to není.
+ * Web se ptá ze serverů Vercelu, kde toto omezení neplatí stejně.
+ */
+const BUSY = 429;
+
+/** Výsledek jednoho dotazu: ok, doba v ms (při vypršení času TIMEOUT_MS) a HTTP kód do logu (null = bez odpovědi). */
 export async function probe({ url, arcgis = false, head = false }, fetchImpl = fetch, now = () => Date.now()) {
   const start = now();
+  const elapsed = () => Math.min(TIMEOUT_MS, Math.max(0, Math.round(now() - start)));
   try {
     const res = await fetchImpl(url, {
       method: head ? "HEAD" : "GET",
@@ -52,14 +59,14 @@ export async function probe({ url, arcgis = false, head = false }, fetchImpl = f
       redirect: "follow",
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    let ok = res.ok;
-    if (ok && arcgis) {
+    let ok = res.ok || res.status === BUSY;
+    if (res.ok && arcgis) {
       const json = await res.json().catch(() => null);
       ok = !!json && typeof json === "object" && !("error" in json);
     } else if (!head) await res.arrayBuffer().catch(() => null);
-    return { ok, ms: Math.min(TIMEOUT_MS, Math.max(0, Math.round(now() - start))) };
+    return { ok, ms: elapsed(), status: res.status };
   } catch {
-    return { ok: false, ms: Math.min(TIMEOUT_MS, Math.max(0, Math.round(now() - start))) };
+    return { ok: false, ms: elapsed(), status: null };
   }
 }
 
@@ -78,7 +85,11 @@ export async function report(results, env = process.env, fetchImpl = fetch) {
     const res = await fetchImpl(url, {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ druh: "kanarek", zdroje: results }),
+      // Adminu jen ok a doba; HTTP kód zůstává v logu úlohy
+      body: JSON.stringify({
+        druh: "kanarek",
+        zdroje: Object.fromEntries(Object.entries(results).map(([host, { ok, ms }]) => [host, { ok, ms }])),
+      }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return res.ok;
@@ -89,8 +100,8 @@ export async function report(results, env = process.env, fetchImpl = fetch) {
 
 async function main() {
   const results = await probeAll();
-  for (const [host, { ok, ms }] of Object.entries(results))
-    console.log(`${ok ? "ok    " : "CHYBA "} ${String(ms).padStart(5)} ms  ${host}`);
+  for (const [host, { ok, ms, status }] of Object.entries(results))
+    console.log(`${ok ? "ok    " : "CHYBA "} ${String(ms).padStart(5)} ms  HTTP ${status ?? "–"}  ${host}`);
   const sent = await report(results);
   console.log(
     sent ? "Admin přijal výsledky." : "Výsledky se adminu neposlaly (chybí ADMIN_PRIJEM_URL a PRIJEM_SECRET, nebo admin neodpověděl).",
