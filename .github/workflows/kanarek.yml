@@ -1,16 +1,10 @@
 name: Kontrolní dotazy
 
-# Každou hodinu se zeptá každého neplaceného zdroje dat Nadhledu na lehkou adresu (scripts/kanarek.mjs) a výsledek
-# pošle na příjem adminu Nadhledu. Rozhoduje admin: výsledky po hodinách, zdroj, který selže dvakrát po sobě, ohlásí
-# do Sentry. Veřejný repozitář: minuty GitHub Actions se nepočítají do limitu.
+# Ruční spuštění kontrolních dotazů (scripts/kanarek.mjs) z GitHubu. Každou hodinu je pouští Cloudflare Worker
+# v kanarek-worker/: plánované běhy GitHub Actions na tomto účtu chodí o hodiny později nebo vůbec.
 #
 # Nastavení repozitáře: tajemství PRIJEM_SECRET a proměnná ADMIN_PRIJEM_URL (stejné jako v repozitáři nadhled).
-# GitHub plánované běhy ve veřejném repozitáři po 60 dnech bez aktivity vypne; admin to pozná pravidlem
-# „kontroly nepřišly 3 hodiny“ a běhy znovu zapne tlačítko „Enable workflow“ na záložce Actions.
 on:
-  schedule:
-    # Minuta mimo celou hodinu a čtvrthodiny, kdy GitHub plánované běhy nejvíc odkládá nebo vynechává
-    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:

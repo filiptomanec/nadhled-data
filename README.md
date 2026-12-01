@@ -19,4 +19,11 @@ Repozitář plní automaticky GitHub Actions projektu Nadhled; ručně do něj n
 
 ## Kontrolní dotazy
 
-`.github/workflows/kanarek.yml` se každou hodinu zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, IPR Praha, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.
+Každou hodinu (v :23 UTC) se Cloudflare Worker `nadhled-kanarek` zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, IPR Praha, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.
+
+| Kde | Co |
+| --- | --- |
+| `kanarek-worker/` | Worker s plánem: `npm ci && npm run deploy` (přihlášené `cf`), výpis běhů ve Workers Logs |
+| `.github/workflows/kanarek.yml` | ruční spuštění z GitHubu; plánované běhy GitHubu na tomto účtu chodí o hodiny později |
+
+Tajemství `PRIJEM_SECRET` má Worker nastavené zvlášť: `npx cf workers secrets update PRIJEM_SECRET --worker nadhled-kanarek` ve složce `kanarek-worker/`.
