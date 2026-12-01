@@ -16,3 +16,7 @@ Soubory s hashem v názvu se nemění, indexy (`obce.json`, `index.json`) se př
 - **Územní plány:** Národní geoportál územního plánování (Ministerstvo pro místní rozvoj) a krajské portály, převedeno do WGS 84.
 
 Repozitář plní automaticky GitHub Actions projektu Nadhled; ručně do něj nic nepřidávej.
+
+## Kontrolní dotazy
+
+`.github/workflows/kanarek.yml` se každou hodinu zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, IPR Praha, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.

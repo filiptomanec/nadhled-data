@@ -1,0 +1,33 @@
+name: Kontrolní dotazy
+
+# Každou hodinu se zeptá každého neplaceného zdroje dat Nadhledu na lehkou adresu (scripts/kanarek.mjs) a výsledek
+# pošle na příjem adminu Nadhledu. Rozhoduje admin: výsledky po hodinách, zdroj, který selže dvakrát po sobě, ohlásí
+# do Sentry. Veřejný repozitář: minuty GitHub Actions se nepočítají do limitu.
+#
+# Nastavení repozitáře: tajemství PRIJEM_SECRET a proměnná ADMIN_PRIJEM_URL (stejné jako v repozitáři nadhled).
+# GitHub plánované běhy ve veřejném repozitáři po 60 dnech bez aktivity vypne; admin to pozná pravidlem
+# „kontroly nepřišly 3 hodiny“ a běhy znovu zapne tlačítko „Enable workflow“ na záložce Actions.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kanarek
+  cancel-in-progress: true
+
+jobs:
+  kanarek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # Node je na ubuntu-latest předinstalovaný, skript nemá závislosti
+      - name: Kontrolní dotazy
+        env:
+          ADMIN_PRIJEM_URL: ${{ vars.ADMIN_PRIJEM_URL }}
+          PRIJEM_SECRET: ${{ secrets.PRIJEM_SECRET }}
+        run: node scripts/kanarek.mjs
