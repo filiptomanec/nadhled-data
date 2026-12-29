@@ -28,7 +28,6 @@ export const PROBES = {
   "ags.cuzk.gov.cz": { url: "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer?f=json", arcgis: true },
   "ags.vuv.cz": { url: "https://ags.vuv.cz/arcgis/rest/services/isvs_voda/isvs_voda/MapServer?f=json", arcgis: true },
   "geoportal.mzcr.cz": { url: "https://geoportal.mzcr.cz/server/rest/services/SHM2022/INSPIRE/MapServer?f=json", arcgis: true },
-  "gs-pub.praha.eu": { url: "https://gs-pub.praha.eu/arcgis/rest/services/hm/hluk/MapServer?f=json", arcgis: true },
   "mapy.geology.cz": { url: "https://mapy.geology.cz/arcgis/rest/services/Geohazardy/radon50/MapServer?f=json", arcgis: true },
   "geoportal.npu.cz": { url: "https://geoportal.npu.cz/arcgis/rest/services/Tematicke/CP_UAP_PVO/MapServer?f=json", arcgis: true },
   "bpej.vumop.cz": { url: "https://bpej.vumop.cz/" },
