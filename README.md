@@ -19,7 +19,7 @@ Repozitář plní automaticky GitHub Actions projektu Nadhled; ručně do něj n
 
 ## Kontrolní dotazy
 
-Každou hodinu (v :23 UTC) se Cloudflare Worker `nadhled-kanarek` zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, IPR Praha, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.
+Každou hodinu (v :23 UTC) se Cloudflare Worker `nadhled-kanarek` zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.
 
 | Kde | Co |
 | --- | --- |
