@@ -1,7 +1,7 @@
 name: Kopie dat
 
 # Přenese data z GitHub Releases (osm, uzemni-plan) na Cloudflare jako Worker nadhled-data-kopie (kopie-worker/).
-# Web Nadhled se kopie ptá, když GitHub neodpovídá. Spouští ho úlohy webu po nahrání nových dat (repository_dispatch)
+# Web Nadhled čte data odtud, GitHub je záloha. Spouští ho úlohy webu po nahrání nových dat (repository_dispatch)
 # nebo člověk. Plán tu schválně není: GitHub by celý workflow po 60 dnech bez změn v repozitáři vypnul.
 # Neúplná data skončí chybou před nasazením a kopie zůstane, jaká byla.
 #

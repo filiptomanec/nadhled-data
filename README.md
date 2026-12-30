@@ -19,7 +19,7 @@ Repozitář plní automaticky GitHub Actions projektu Nadhled; ručně do něj n
 
 ## Kopie na Cloudflare
 
-Stejné soubory nabízí i Cloudflare Worker `nadhled-data-kopie`, aby web fungoval, když GitHub neodpovídá.
+Web čte soubory z Cloudflare Workeru `nadhled-data-kopie`, releases tady jsou jeho předloha a záloha, když Cloudflare neodpovídá.
 
 | Kde | Co |
 | --- | --- |

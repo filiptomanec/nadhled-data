@@ -1,5 +1,5 @@
-// Druhá kopie dat Nadhledu: soubory z GitHub Releases (osm, uzemni-plan) jako statické soubory Workeru. Web se jí
-// ptá, jen když GitHub neodpovídá (lib/server/data-copy.ts v repozitáři nadhled, proměnná DATA_COPY_URL).
+// Data Nadhledu: soubory z GitHub Releases (osm, uzemni-plan) jako statické soubory Workeru. Web je čte odtud a GitHub
+// má jako zálohu (lib/server/data-backup.ts v repozitáři nadhled).
 //
 //   npm run data      stáhne soubory z releases do public/
 //   npm run deploy    nahraje je na Cloudflare (jen změněné); jinak to dělá .github/workflows/kopie.yml
