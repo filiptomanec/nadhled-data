@@ -1,0 +1,6 @@
+node_modules/
+.cloudflare/
+.dev.vars*
+.env*
+# Data stahuje scripts/stahni_kopii.mjs z GitHub Releases
+public/

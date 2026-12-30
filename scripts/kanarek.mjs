@@ -35,6 +35,8 @@ export const PROBES = {
   "overpass-api.de": { url: `https://overpass-api.de/api/interpreter${OVERPASS_QUERY}` },
   "overpass.private.coffee": { url: `https://overpass.private.coffee/api/interpreter${OVERPASS_QUERY}` },
   "overpass.openstreetmap.fr": { url: `https://overpass.openstreetmap.fr/api/interpreter${OVERPASS_QUERY}` },
+  // Vlastní data: hlavní úložiště a jeho záloha (lib/server/data-backup.ts)
+  "nadhled-data-kopie.house-engine.workers.dev": { url: "https://nadhled-data-kopie.house-engine.workers.dev/osm/index.json", head: true },
   "github.com": { url: "https://github.com/filiptomanec/nadhled-data/releases/download/osm/index.json", head: true },
 };
 

@@ -17,6 +17,16 @@ Soubory s hashem v názvu se nemění, indexy (`obce.json`, `index.json`) se př
 
 Repozitář plní automaticky GitHub Actions projektu Nadhled; ručně do něj nic nepřidávej.
 
+## Kopie na Cloudflare
+
+Web čte soubory z Cloudflare Workeru `nadhled-data-kopie`, releases tady jsou jeho předloha a záloha, když Cloudflare neodpovídá.
+
+| Kde | Co |
+| --- | --- |
+| `kopie-worker/` | Worker: statické soubory a vyřezávání kusů balíků (HTTP Range) |
+| `scripts/stahni_kopii.mjs` | stáhne releases a ověří, že jsou úplné |
+| `.github/workflows/kopie.yml` | přenos dat; spouští ho úlohy webu po nahrání nových dat, nebo ručně Run workflow |
+
 ## Kontrolní dotazy
 
 Každou hodinu (v :23 UTC) se Cloudflare Worker `nadhled-kanarek` zeptá neplacených zdrojů dat Nadhledu (ČÚZK, VÚV, MZd, ČGS, NPÚ, VÚMOP, PVGIS, Overpass, data na GitHubu) na lehkou adresu a výsledek pošle adminu Nadhledu. `scripts/kanarek.mjs` je kopie z repozitáře `nadhled`, kde je i jeho test.

@@ -11,7 +11,8 @@ export default defineConfig({
     entrypoint: "./src/index.mjs",
     compatibilityDate: "2026-11-01",
     // Skript kanarek.mjs je společný s Node (process.argv při spuštění z příkazové řádky)
-    compatibilityFlags: ["nodejs_compat"],
+    // Veřejný fetch: bez něj by dotaz na druhý Worker téhož účtu (nadhled-data-kopie) neprošel přes internet
+    compatibilityFlags: ["nodejs_compat", "global_fetch_strictly_public"],
     workersDev: false,
     triggers: [triggers.scheduled({ schedule: "23 * * * *" })],
     // PRIJEM_SECRET je tajemství Workeru nastavené zvlášť (příkaz nahoře) a další nasazení ho ponechají. Deklarace
