@@ -7,6 +7,7 @@ Data, která čte web [Nadhled](https://www.nadhled-lokalit.cz) za běhu. Soubor
 | `uzemni-plan` | stav územních plánů obcí (`obce.json`) a plochy obcí (`plochy__<kód>-<hash>.json`) | `scripts/uzemni_plany.py`, měsíčně |
 | `osm` | výběr z OpenStreetMap: vybavenost, parky, trasy (`index.json`, `balik__*.bin`) | `scripts/osm.py`, týdně |
 | `osm-chuze` | síť cest z OpenStreetMap, po které web počítá chůzi a kolo (`index.json`, `balik__*.bin`) | `scripts/osm_chuze.py`, týdně |
+| `telefon` | soubory po dlaždicích, ze kterých počítá telefon a prohlížeč (`index.json`, `telefon-<hash>.tar.gz`) | `scripts/telefon.mjs`, týdně |
 
 Lomítko v cestě souboru je v názvu nahrazené `__` (`plochy/123-ab.json` → `plochy__123-ab.json`).
 Soubory s hashem v názvu se nemění, indexy (`obce.json`, `index.json`) se přepisují.
@@ -26,6 +27,7 @@ Web čte soubory z Cloudflare Workeru `nadhled-data-kopie`, releases tady jsou j
 | --- | --- |
 | `kopie-worker/` | Worker: statické soubory a vyřezávání kusů balíků (HTTP Range) |
 | `scripts/stahni_kopii.mjs` | stáhne releases a ověří, že jsou úplné |
+| `scripts/telefon.mjs` | rozbalí balík `telefon` do `telefon/v1/`; proměnná repozitáře `TELEFON_VYPNUTY=1` a „Kopie dat“ výpočet v telefonech vypne |
 | `.github/workflows/kopie.yml` | přenos dat; spouští ho úlohy webu po nahrání nových dat, nebo ručně Run workflow |
 
 ## Kontrolní dotazy
