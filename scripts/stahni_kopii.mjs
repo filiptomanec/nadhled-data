@@ -1,4 +1,4 @@
-// Stáhne soubory z GitHub Releases (osm, uzemni-plan) do složky, ze které je kopie-worker nahraje na Cloudflare.
+// Stáhne soubory z GitHub Releases (osm, osm-chuze, uzemni-plan) do složky, ze které je kopie-worker nahraje na Cloudflare.
 // Stačí Node 22+, bez závislostí.
 //
 //   node scripts/stahni_kopii.mjs <složka>      (GITHUB_TOKEN zvedne limit dotazů na API GitHubu)
@@ -14,9 +14,13 @@ const PARALLEL = 8;
 const TRIES = 4;
 const TIMEOUT_MS = 60_000;
 
+/** Data po dlaždicích (scripts/osm.py a osm_chuze.py v repozitáři nadhled) mají stejný tvar indexu. */
+const TILES = { index: "index.json", refs: (doc) => Object.values(doc.bundles).map((bundle) => bundle.soubor) };
+
 /** Release → index a soubory, na které odkazuje. */
 const RELEASES = {
-  osm: { index: "index.json", refs: (doc) => Object.values(doc.bundles).map((bundle) => bundle.soubor) },
+  osm: TILES,
+  "osm-chuze": TILES,
   "uzemni-plan": { index: "obce.json", refs: (doc) => Object.values(doc.obce).flatMap((obec) => obec.data?.soubor ?? []) },
 };
 

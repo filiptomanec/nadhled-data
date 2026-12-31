@@ -6,6 +6,7 @@ Data, která čte web [Nadhled](https://www.nadhled-lokalit.cz) za běhu. Soubor
 | --- | --- | --- |
 | `uzemni-plan` | stav územních plánů obcí (`obce.json`) a plochy obcí (`plochy__<kód>-<hash>.json`) | `scripts/uzemni_plany.py`, měsíčně |
 | `osm` | výběr z OpenStreetMap: vybavenost, parky, trasy (`index.json`, `balik__*.bin`) | `scripts/osm.py`, týdně |
+| `osm-chuze` | síť cest z OpenStreetMap, po které web počítá chůzi a kolo (`index.json`, `balik__*.bin`) | `scripts/osm_chuze.py`, týdně |
 
 Lomítko v cestě souboru je v názvu nahrazené `__` (`plochy/123-ab.json` → `plochy__123-ab.json`).
 Soubory s hashem v názvu se nemění, indexy (`obce.json`, `index.json`) se přepisují.
