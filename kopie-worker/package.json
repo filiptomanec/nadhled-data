@@ -5,7 +5,7 @@
   "scripts": {
     "data": "node ../scripts/stahni_kopii.mjs public",
     "dev": "cf dev",
-    "test": "node --test",
+    "test": "node --test src/range.test.mjs ../scripts/telefon.test.mjs",
     "deploy": "cf deploy"
   },
   "devDependencies": {

@@ -1,13 +1,17 @@
-// Stáhne soubory z GitHub Releases (osm, osm-chuze, uzemni-plan) do složky, ze které je kopie-worker nahraje na Cloudflare.
+// Stáhne soubory z GitHub Releases (osm, osm-chuze, uzemni-plan, telefon) do složky, ze které je kopie-worker nahraje na Cloudflare.
 // Stačí Node 22+, bez závislostí.
 //
 //   node scripts/stahni_kopii.mjs <složka>      (GITHUB_TOKEN zvedne limit dotazů na API GitHubu)
 //
+// TELEFON_VYPNUTY=1 vypne výpočet v telefonu a v prohlížeči: klienti se pak na všechno ptají webu.
+//
 // Neúplná data skončí chybou a nenasadí se: kopie na Cloudflare pak zůstane taková, jaká byla.
 
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
+import { unpack, writeDisabled } from "./telefon.mjs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "filiptomanec/nadhled-data";
 const PARALLEL = 8;
@@ -100,9 +104,29 @@ async function removeOld(dir, have) {
   }
 }
 
+/** Balík pro telefony: má přes 25 MB (strop jednoho souboru Workeru), stahuje se proto stranou a nasadí se rozbalený. */
+async function deviceFiles(root) {
+  if (process.env.TELEFON_VYPNUTY === "1") {
+    await writeDisabled(root);
+    return console.log("telefon: výpočet v telefonu je vypnutý (TELEFON_VYPNUTY)");
+  }
+  const assets = new Map((await assetsOf("telefon")).map((asset) => [asset.name, asset]));
+  const release = JSON.parse(await get(assets.get("index.json").browser_download_url));
+  const archive = assets.get(release.soubor);
+  if (!archive) throw new Error(`telefon: v release chybí ${release.soubor}`);
+  const dir = await mkdtemp(path.join(os.tmpdir(), "telefon-"));
+  try {
+    await download(dir, archive);
+    console.log(`telefon: ${await unpack(root, path.join(dir, archive.name), release)} souborů ze dne ${release.generated}`);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 const root = process.argv[2];
 if (!root) {
   console.error("Použití: node scripts/stahni_kopii.mjs <složka>");
   process.exit(1);
 }
 for (const tag of Object.keys(RELEASES)) await mirror(tag, root);
+await deviceFiles(root);
