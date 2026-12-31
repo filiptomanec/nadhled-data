@@ -28,6 +28,7 @@ Web čte soubory z Cloudflare Workeru `nadhled-data-kopie`, releases tady jsou j
 | `kopie-worker/` | Worker: statické soubory a vyřezávání kusů balíků (HTTP Range) |
 | `scripts/stahni_kopii.mjs` | stáhne releases a ověří, že jsou úplné |
 | `scripts/telefon.mjs` | rozbalí balík `telefon` do `telefon/v1/`; proměnná repozitáře `TELEFON_VYPNUTY=1` a „Kopie dat“ výpočet v telefonech vypne |
+| `scripts/telefon_plany.mjs` | rozdělí územní plány na malé soubory `telefon/v1/plany/` (kopie z repozitáře `nadhled`, kde je i test shody se serverem) |
 | `.github/workflows/kopie.yml` | přenos dat; spouští ho úlohy webu po nahrání nových dat, nebo ručně Run workflow |
 
 ## Kontrolní dotazy
