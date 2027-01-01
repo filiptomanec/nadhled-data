@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { unpack, writeDisabled } from "./telefon.mjs";
+import { addZoning, unpack, writeDisabled } from "./telefon.mjs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "filiptomanec/nadhled-data";
 const PARALLEL = 8;
@@ -118,6 +118,7 @@ async function deviceFiles(root) {
   try {
     await download(dir, archive);
     console.log(`telefon: ${await unpack(root, path.join(dir, archive.name), release)} souborů ze dne ${release.generated}`);
+    console.log(`telefon: ${await addZoning(root)} souborů územních plánů`);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
